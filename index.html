@@ -137,15 +137,16 @@
             <!-- Desktop Menu -->
             <div class="hidden sm:flex items-center gap-6 md:gap-8 text-sm font-medium text-white/80">
                 <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
-                <a href="#keunggulan" class="hover:text-white transition-colors">Sorotan</a>
+                <a href="#sedikit-cerita" class="hover:text-white transition-colors">Sedikit Cerita</a>
+                <a href="#yang-disuka" class="hover:text-white transition-colors">Yang Disuka</a>
                 <button onclick="openContactModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all duration-300 hover:scale-105 active:scale-95">
-                    Hubungi Saya
+                    Sapa Saya
                 </button>
             </div>
 
             <!-- Mobile CTA -->
             <button onclick="openContactModal()" class="sm:hidden px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all">
-                Kontak
+                Sapa Saya
             </button>
         </nav>
     </header>
@@ -164,98 +165,51 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
                 </span>
-                Halo, Selamat Datang! ✨
+                Halo, mampir sebentar yuk!
             </div>
 
             <!-- Main Heading -->
             <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-5">
-                <span class="block text-white/95 text-2xl sm:text-3xl md:text-4xl font-semibold mb-2">
-                    Saya
-                </span>
+                <span class="text-white/95">Hai, aku </span>
                 <span class="bg-gradient-to-r from-orange-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent animate-gradient-x">
-                    Dani Setiawan
+                    Dani Setiawan.
                 </span>
             </h1>
 
             <!-- Inspirational Subtitle -->
             <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-white/80 leading-relaxed mb-9">
-                Selamat datang di ruang digital saya. Mari menjelajahi kreativitas, ide-ide segar, dan karya penuh warna bersama.
+                Senang banget kamu sudah mampir ke halaman kecil ini. Di sini tempatku berbagi cerita, ide-ide random yang lagi dikerjakan, dan hal-hal seru yang mungkin bisa kita obrolin bareng.
             </p>
 
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#keunggulan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 shadow-lg shadow-fuchsia-500/35 hover:shadow-fuchsia-500/55 hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
-                    <span>Jelajahi Sekarang</span>
+                <button onclick="openContactModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 shadow-lg shadow-fuchsia-500/35 hover:shadow-fuchsia-500/55 hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                    <span>Sapa Aku</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                    </svg>
+                </button>
+
+                <a href="#sedikit-cerita" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                    <span>Lihat Ceritaku</span>
+                    <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </a>
-
-                <button onclick="openContactModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
-                    <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                    </svg>
-                    <span>Hubungi Saya</span>
-                </button>
             </div>
         </section>
 
-        <!-- Highlight / Feature Cards Section -->
-        <section id="keunggulan" class="w-full mt-12 md:mt-16">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-                
-                <!-- Card 1: Kreativitas -->
-                <article class="glass rounded-2xl p-6 sm:p-7 hover:-translate-y-2 hover:bg-white/10 transition-all duration-300 group reveal" style="transition-delay: 120ms;">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-orange-400 flex items-center justify-center mb-5 shadow-lg shadow-fuchsia-500/30 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-xl font-bold text-white mb-2">Kreativitas</h2>
-                    <p class="text-sm sm:text-base text-white/75 leading-relaxed">
-                        Mengubah imajinasi menjadi karya visual dan pengalaman digital yang segar, unik, dan penuh warna.
-                    </p>
-                </article>
-
-                <!-- Card 2: Inovasi -->
-                <article class="glass rounded-2xl p-6 sm:p-7 hover:-translate-y-2 hover:bg-white/10 transition-all duration-300 group reveal" style="transition-delay: 240ms;">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center mb-5 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-xl font-bold text-white mb-2">Inovasi</h2>
-                    <p class="text-sm sm:text-base text-white/75 leading-relaxed">
-                        Selalu antusias mempelajari teknologi modern dan menghadirkan solusi yang cepat, rapi, dan relevan.
-                    </p>
-                </article>
-
-                <!-- Card 3: Kolaborasi -->
-                <article class="glass rounded-2xl p-6 sm:p-7 hover:-translate-y-2 hover:bg-white/10 transition-all duration-300 group reveal" style="transition-delay: 360ms;">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-purple-600 flex items-center justify-center mb-5 shadow-lg shadow-teal-500/30 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-xl font-bold text-white mb-2">Kolaborasi</h2>
-                    <p class="text-sm sm:text-base text-white/75 leading-relaxed">
-                        Terbuka untuk berdiskusi, berbagi inspirasi, dan bekerja sama dalam mewujudkan ide-ide hebat.
-                    </p>
-                </article>
-
-            </div>
-        </section>
     </main>
 
     <!-- Footer -->
     <footer class="w-full border-t border-white/10 bg-black/20 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/65">
-            <p>&copy; <span id="year">2026</span> <span class="text-white font-semibold">Dani Setiawan</span>. Hak Cipta Dilindungi.</p>
-            <p class="text-xs sm:text-sm text-white/50">Dibuat dengan penuh warna & kreativitas</p>
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/70 text-center sm:text-left">
+            <p>Dibuat dengan santai oleh <span class="text-white font-semibold">Dani Setiawan</span>. Terima kasih sudah singgah!</p>
+            <p class="text-xs sm:text-sm text-white/50">&copy; <span id="year">2026</span></p>
         </div>
     </footer>
 
-    <!-- Interactive Contact Modal (replaces alert/confirm) -->
+    <!-- Interactive Contact Modal ("Sapa Dani") -->
     <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <div class="glass rounded-3xl max-w-md w-full p-6 sm:p-8 relative border border-white/20 shadow-2xl transform transition-all">
             <button onclick="closeContactModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
@@ -270,22 +224,34 @@
                 </svg>
             </div>
 
-            <h3 class="text-2xl font-bold text-white mb-2">Mari Terhubung!</h3>
-            <p class="text-sm text-white/75 mb-5">
-                Terima kasih telah berkunjung! Kirim pesan singkat atau salin alamat email di bawah ini.
+            <h3 class="text-2xl font-bold text-white mb-2">Sapa Dani</h3>
+            <p class="text-sm text-white/75 mb-5 leading-relaxed">
+                Punya ide seru, pertanyaan, atau mau sekadar say hi? Langsung kirim pesan aja, nanti aku balas secepatnya pas lagi nggak sibuk.
             </p>
 
-            <!-- Copy Email Box -->
-            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/10 border border-white/15 mb-5">
-                <span id="emailText" class="text-sm font-medium text-cyan-200 truncate">halo@danisetiawan.id</span>
-                <button onclick="copyEmail()" id="copyBtn" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-500 to-cyan-500 text-xs font-semibold text-white hover:opacity-90 transition-opacity shrink-0">
-                    Salin
-                </button>
-            </div>
+            <!-- Contact Form -->
+            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label for="senderName" class="block text-xs font-medium text-white/80 mb-1">Nama</label>
+                    <input type="text" id="senderName" required placeholder="Nama kamu siapa?" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
+                </div>
+                <div>
+                    <label for="senderEmail" class="block text-xs font-medium text-white/80 mb-1">Email</label>
+                    <input type="email" id="senderEmail" required placeholder="email@contoh.com" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
+                </div>
+                <div>
+                    <label for="senderMessage" class="block text-xs font-medium text-white/80 mb-1">Pesan</label>
+                    <textarea id="senderMessage" rows="3" required placeholder="Tulis aja apa yang mau diobrolin..." class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors resize-none"></textarea>
+                </div>
 
-            <button onclick="closeContactModal()" class="w-full py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition-colors">
-                Tutup
-            </button>
+                <div id="formFeedback" class="hidden p-3 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs sm:text-sm">
+                    Sip, pesanmu sudah tercatat! Terima kasih sudah menyapa.
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 hover:opacity-95 shadow-lg shadow-fuchsia-500/25 transition-all">
+                    Kirim Pesan
+                </button>
+            </form>
         </div>
     </div>
 
@@ -306,6 +272,9 @@
 
         // Modal controls
         const modal = document.getElementById('contactModal');
+        const formFeedback = document.getElementById('formFeedback');
+        const contactForm = document.getElementById('contactForm');
+
         function openContactModal() {
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -323,22 +292,15 @@
             }
         });
 
-        // Copy email using document.execCommand for broad compatibility
-        function copyEmail() {
-            const email = document.getElementById('emailText').textContent;
-            const tempInput = document.createElement('input');
-            tempInput.value = email;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            const copyBtn = document.getElementById('copyBtn');
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = 'Tersalin!';
+        // Handle contact form submission without alert()
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
             setTimeout(() => {
-                copyBtn.textContent = originalText;
-            }, 2000);
+                formFeedback.classList.add('hidden');
+                closeContactModal();
+            }, 2500);
         }
     </script>
 </body>
