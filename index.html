@@ -1,307 +1,277 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selamat Datang — wkwkwwyvern</title>
-    
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    animation: {
-                        'blob': 'blob 10s infinite',
-                        'blob-slow': 'blob 14s infinite reverse',
-                        'float': 'float 6s ease-in-out infinite',
-                        'gradient-x': 'gradient-x 6s ease infinite',
-                    },
-                    keyframes: {
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(40px, -50px) scale(1.12)' },
-                            '66%': { transform: 'translate(-30px, 30px) scale(0.92)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        },
-                        'gradient-x': {
-                            '0%, 100%': {
-                                'background-size': '200% 200%',
-                                'background-position': 'left center'
-                            },
-                            '50%': {
-                                'background-size': '200% 200%',
-                                'background-position': 'right center'
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WkwkWyvern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+    }
 
-    <!-- Custom CSS for Glassmorphism, Smooth Reveal & Animated Background -->
-    <style>
-        body {
-            background-color: #0b091a;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Subtle grid overlay */
-        .bg-grid {
-            background-size: 48px 48px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-        }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.16), transparent 42%);
+    }
 
-        /* Glassmorphism card styling */
-        .glass {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-        }
+    header {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        .glass-nav {
-            background: rgba(11, 9, 26, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
 
-        /* Entrance animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.25));
+    }
 
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
 
-        /* Animation delays */
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
-        .animation-delay-6000 { animation-delay: 6s; }
-    </style>
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 48px;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-logo-wrap {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-logo-wrap:hover {
+      transform: translateY(-4px) rotate(-2deg);
+    }
+
+    .hero-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.25));
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.lead {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 32px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 18px 20px;
+      }
+      .hero-card {
+        padding: 36px 22px;
+        border-radius: 22px;
+      }
+      .status-pill {
+        display: none;
+      }
+    }
+  </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col justify-between relative selection:bg-fuchsia-500 selection:text-white">
+<body>
 
-    <!-- Animated Colorful Background Blobs -->
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div class="absolute inset-0 bg-grid"></div>
-        <!-- Purple Blob -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 md:w-[32rem] md:h-[32rem] bg-purple-600 rounded-full mix-blend-screen filter blur-[95px] opacity-60 animate-blob"></div>
-        <!-- Electric Blue / Cyan Blob -->
-        <div class="absolute top-1/4 -right-24 w-80 h-80 md:w-[30rem] md:h-[30rem] bg-cyan-500 rounded-full mix-blend-screen filter blur-[95px] opacity-55 animate-blob animation-delay-2000"></div>
-        <!-- Magenta / Pink Blob -->
-        <div class="absolute bottom-0 left-1/4 w-96 h-96 md:w-[34rem] md:h-[34rem] bg-fuchsia-600 rounded-full mix-blend-screen filter blur-[105px] opacity-50 animate-blob-slow animation-delay-4000"></div>
-        <!-- Warm Orange Blob -->
-        <div class="absolute -bottom-16 right-1/4 w-72 h-72 md:w-96 md:h-96 bg-orange-500 rounded-full mix-blend-screen filter blur-[90px] opacity-50 animate-blob animation-delay-6000"></div>
-        <!-- Teal Accent -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-80 md:h-80 bg-teal-400 rounded-full mix-blend-screen filter blur-[100px] opacity-25 animate-blob-slow"></div>
+  <header>
+    <a href="#" class="brand">
+      <img
+        src="logo.png"
+        alt="Logo WkwkWyvern"
+        class="brand-logo"
+      >
+      <span class="brand-name">WkwkWyvern</span>
+    </a>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>Santai &amp; Online</span>
     </div>
+  </header>
 
-    <!-- Top Navigation -->
-    <header class="sticky top-0 z-40 glass-nav w-full">
-        <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between">
-            <!-- Brand / Logo -->
-            <a href="#beranda" class="flex items-center gap-3 group">
-                <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-fuchsia-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:scale-105 transition-transform duration-300">
-                    <span class="font-extrabold text-sm md:text-base tracking-tight text-white">DS</span>
-                </div>
-                <span class="font-bold text-lg md:text-xl tracking-tight bg-gradient-to-r from-white via-purple-100 to-cyan-200 bg-clip-text text-transparent">
-                    Dani Setiawan
-                </span>
-            </a>
+  <main>
+    <section class="hero-card">
+      <div class="hero-logo-wrap">
+        <img
+          src="logo.png"
+          alt="Logo WkwkWyvern"
+        >
+      </div>
 
-            <!-- Desktop Menu -->
-            <div class="hidden sm:flex items-center gap-6 md:gap-8 text-sm font-medium text-white/80">
-                <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
-                <a href="#sedikit-cerita" class="hover:text-white transition-colors">Sedikit Cerita</a>
-                <a href="#yang-disuka" class="hover:text-white transition-colors">Yang Disuka</a>
-                <button onclick="openContactModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all duration-300 hover:scale-105 active:scale-95">
-                    Sapa Saya
-                </button>
-            </div>
+      <span class="badge">Selamat Datang</span>
+      <h1>Halo, ini ruang kecil <span class="gradient-text">WkwkWyvern</span></h1>
+      <p class="lead">
+        Nggak ada yang terlalu serius di sini—cuma tempat mampir yang santai, sedikit absurd, dan mungkin nyimpen beberapa hal seru di balik layar.
+      </p>
 
-            <!-- Mobile CTA -->
-            <button onclick="openContactModal()" class="sm:hidden px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all">
-                Sapa Saya
-            </button>
-        </nav>
-    </header>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="alert('Uhuk... wkwkwk! Makasih sudah mampir.')">
+          Sapa Balik
+        </button>
+      </div>
+    </section>
+  </main>
 
-    <!-- Main Content -->
-    <main id="beranda" class="flex-grow max-w-6xl w-full mx-auto px-5 sm:px-8 pt-12 pb-16 md:pt-20 md:pb-24 flex flex-col items-center justify-center">
-        
-        <!-- Hero Glass Container -->
-        <section class="w-full glass rounded-3xl p-7 sm:p-10 md:p-14 text-center relative overflow-hidden reveal">
-            <!-- Decorative subtle inner glow -->
-            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-40 bg-gradient-to-r from-fuchsia-500/30 via-cyan-400/30 to-orange-400/30 blur-3xl pointer-events-none"></div>
+  <footer>
+    &copy; 2026 WkwkWyvern. Dibuat dengan santai.
+  </footer>
 
-            <!-- Greeting Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-xs sm:text-sm font-semibold text-cyan-200 mb-6 animate-float">
-                <span class="relative flex h-2.5 w-2.5">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-                </span>
-                Halo, mampir sebentar yuk!
-            </div>
-
-            <!-- Main Heading -->
-            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-5">
-                <span class="text-white/95">Hai, aku </span>
-                <span class="bg-gradient-to-r from-orange-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent animate-gradient-x">
-                    Dani Setiawan.
-                </span>
-            </h1>
-
-            <!-- Inspirational Subtitle -->
-            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-white/80 leading-relaxed mb-9">
-                Senang banget kamu sudah mampir ke halaman kecil ini. Di sini tempatku berbagi cerita, ide-ide random yang lagi dikerjakan, dan hal-hal seru yang mungkin bisa kita obrolin bareng.
-            </p>
-
-            <!-- CTA Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button onclick="openContactModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 shadow-lg shadow-fuchsia-500/35 hover:shadow-fuchsia-500/55 hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
-                    <span>Sapa Aku</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-                    </svg>
-                </button>
-
-                <a href="#sedikit-cerita" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
-                    <span>Lihat Ceritaku</span>
-                    <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full border-t border-white/10 bg-black/20 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/70 text-center sm:text-left">
-            <p>Dibuat dengan santai oleh <span class="text-white font-semibold">Dani Setiawan</span>. Terima kasih sudah singgah!</p>
-            <p class="text-xs sm:text-sm text-white/50">&copy; <span id="year">2026</span></p>
-        </div>
-    </footer>
-
-    <!-- Interactive Contact Modal ("Sapa Dani") -->
-    <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div class="glass rounded-3xl max-w-md w-full p-6 sm:p-8 relative border border-white/20 shadow-2xl transform transition-all">
-            <button onclick="closeContactModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
-
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-cyan-400 flex items-center justify-center mb-4">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-                </svg>
-            </div>
-
-            <h3 class="text-2xl font-bold text-white mb-2">Sapa Dani</h3>
-            <p class="text-sm text-white/75 mb-5 leading-relaxed">
-                Punya ide seru, pertanyaan, atau mau sekadar say hi? Langsung kirim pesan aja, nanti aku balas secepatnya pas lagi nggak sibuk.
-            </p>
-
-            <!-- Contact Form -->
-            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label for="senderName" class="block text-xs font-medium text-white/80 mb-1">Nama</label>
-                    <input type="text" id="senderName" required placeholder="Nama kamu siapa?" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
-                </div>
-                <div>
-                    <label for="senderEmail" class="block text-xs font-medium text-white/80 mb-1">Email</label>
-                    <input type="email" id="senderEmail" required placeholder="email@contoh.com" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
-                </div>
-                <div>
-                    <label for="senderMessage" class="block text-xs font-medium text-white/80 mb-1">Pesan</label>
-                    <textarea id="senderMessage" rows="3" required placeholder="Tulis aja apa yang mau diobrolin..." class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors resize-none"></textarea>
-                </div>
-
-                <div id="formFeedback" class="hidden p-3 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs sm:text-sm">
-                    Sip, pesanmu sudah tercatat! Terima kasih sudah menyapa.
-                </div>
-
-                <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 hover:opacity-95 shadow-lg shadow-fuchsia-500/25 transition-all">
-                    Kirim Pesan
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- JavaScript for Animations & Interactivity -->
-    <script>
-        // Set current year automatically
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Trigger smooth entrance animations on load
-        window.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.reveal');
-            reveals.forEach((el, index) => {
-                setTimeout(() => {
-                    el.classList.add('visible');
-                }, index * 100);
-            });
-        });
-
-        // Modal controls
-        const modal = document.getElementById('contactModal');
-        const formFeedback = document.getElementById('formFeedback');
-        const contactForm = document.getElementById('contactForm');
-
-        function openContactModal() {
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeContactModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Close modal when clicking outside the card
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeContactModal();
-            }
-        });
-
-        // Handle contact form submission without alert()
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            formFeedback.classList.remove('hidden');
-            contactForm.reset();
-            setTimeout(() => {
-                formFeedback.classList.add('hidden');
-                closeContactModal();
-            }, 2500);
-        }
-    </script>
 </body>
 </html>
