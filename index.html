@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Datang — Dani Setiawan</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'blob-slow': 'blob 14s infinite reverse',
+                        'float': 'float 6s ease-in-out infinite',
+                        'gradient-x': 'gradient-x 6s ease infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(40px, -50px) scale(1.12)' },
+                            '66%': { transform: 'translate(-30px, 30px) scale(0.92)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Glassmorphism, Smooth Reveal & Animated Background -->
+    <style>
+        body {
+            background-color: #0b091a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid overlay */
+        .bg-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism card styling */
+        .glass {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-nav {
+            background: rgba(11, 9, 26, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Entrance animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animation delays */
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        .animation-delay-6000 { animation-delay: 6s; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between relative selection:bg-fuchsia-500 selection:text-white">
+
+    <!-- Animated Colorful Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute inset-0 bg-grid"></div>
+        <!-- Purple Blob -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 md:w-[32rem] md:h-[32rem] bg-purple-600 rounded-full mix-blend-screen filter blur-[95px] opacity-60 animate-blob"></div>
+        <!-- Electric Blue / Cyan Blob -->
+        <div class="absolute top-1/4 -right-24 w-80 h-80 md:w-[30rem] md:h-[30rem] bg-cyan-500 rounded-full mix-blend-screen filter blur-[95px] opacity-55 animate-blob animation-delay-2000"></div>
+        <!-- Magenta / Pink Blob -->
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 md:w-[34rem] md:h-[34rem] bg-fuchsia-600 rounded-full mix-blend-screen filter blur-[105px] opacity-50 animate-blob-slow animation-delay-4000"></div>
+        <!-- Warm Orange Blob -->
+        <div class="absolute -bottom-16 right-1/4 w-72 h-72 md:w-96 md:h-96 bg-orange-500 rounded-full mix-blend-screen filter blur-[90px] opacity-50 animate-blob animation-delay-6000"></div>
+        <!-- Teal Accent -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-80 md:h-80 bg-teal-400 rounded-full mix-blend-screen filter blur-[100px] opacity-25 animate-blob-slow"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 glass-nav w-full">
+        <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-fuchsia-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:scale-105 transition-transform duration-300">
+                    <span class="font-extrabold text-sm md:text-base tracking-tight text-white">DS</span>
+                </div>
+                <span class="font-bold text-lg md:text-xl tracking-tight bg-gradient-to-r from-white via-purple-100 to-cyan-200 bg-clip-text text-transparent">
+                    Dani Setiawan
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden sm:flex items-center gap-6 md:gap-8 text-sm font-medium text-white/80">
+                <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
+                <a href="#keunggulan" class="hover:text-white transition-colors">Sorotan</a>
+                <button onclick="openContactModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all duration-300 hover:scale-105 active:scale-95">
+                    Hubungi Saya
+                </button>
+            </div>
+
+            <!-- Mobile CTA -->
+            <button onclick="openContactModal()" class="sm:hidden px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all">
+                Kontak
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="beranda" class="flex-grow max-w-6xl w-full mx-auto px-5 sm:px-8 pt-12 pb-16 md:pt-20 md:pb-24 flex flex-col items-center justify-center">
+        
+        <!-- Hero Glass Container -->
+        <section class="w-full glass rounded-3xl p-7 sm:p-10 md:p-14 text-center relative overflow-hidden reveal">
+            <!-- Decorative subtle inner glow -->
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-40 bg-gradient-to-r from-fuchsia-500/30 via-cyan-400/30 to-orange-400/30 blur-3xl pointer-events-none"></div>
+
+            <!-- Greeting Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-xs sm:text-sm font-semibold text-cyan-200 mb-6 animate-float">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                </span>
+                Halo, Selamat Datang! ✨
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-5">
+                <span class="block text-white/95 text-2xl sm:text-3xl md:text-4xl font-semibold mb-2">
+                    Saya
+                </span>
+                <span class="bg-gradient-to-r from-orange-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent animate-gradient-x">
+                    Dani Setiawan
+                </span>
+            </h1>
+
+            <!-- Inspirational Subtitle -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-white/80 leading-relaxed mb-9">
+                Selamat datang di ruang digital saya. Mari menjelajahi kreativitas, ide-ide segar, dan karya penuh warna bersama.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#keunggulan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-orange-500 shadow-lg shadow-fuchsia-500/35 hover:shadow-fuchsia-500/55 hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                    <span>Jelajahi Sekarang</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </a>
+
+                <button onclick="openContactModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                    <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Hubungi Saya</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Highlight / Feature Cards Section -->
+        <section id="keunggulan" class="w-full mt-12 md:mt-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+                
+                <!-- Card 1: Kreativitas -->
+                <article class="glass rounded-2xl p-6 sm:p-7 hover:-translate-y-2 hover:bg-white/10 transition-all duration-300 group reveal" style="transition-delay: 120ms;">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-orange-400 flex items-center justify-center mb-5 shadow-lg shadow-fuchsia-500/30 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Kreativitas</h2>
+                    <p class="text-sm sm:text-base text-white/75 leading-relaxed">
+                        Mengubah imajinasi menjadi karya visual dan pengalaman digital yang segar, unik, dan penuh warna.
+                    </p>
+                </article>
+
+                <!-- Card 2: Inovasi -->
+                <article class="glass rounded-2xl p-6 sm:p-7 hover:-translate-y-2 hover:bg-white/10 transition-all duration-300 group reveal" style="transition-delay: 240ms;">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center mb-5 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Inovasi</h2>
+                    <p class="text-sm sm:text-base text-white/75 leading-relaxed">
+                        Selalu antusias mempelajari teknologi modern dan menghadirkan solusi yang cepat, rapi, dan relevan.
+                    </p>
+                </article>
+
+                <!-- Card 3: Kolaborasi -->
+                <article class="glass rounded-2xl p-6 sm:p-7 hover:-translate-y-2 hover:bg-white/10 transition-all duration-300 group reveal" style="transition-delay: 360ms;">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-purple-600 flex items-center justify-center mb-5 shadow-lg shadow-teal-500/30 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Kolaborasi</h2>
+                    <p class="text-sm sm:text-base text-white/75 leading-relaxed">
+                        Terbuka untuk berdiskusi, berbagi inspirasi, dan bekerja sama dalam mewujudkan ide-ide hebat.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-white/10 bg-black/20 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/65">
+            <p>&copy; <span id="year">2026</span> <span class="text-white font-semibold">Dani Setiawan</span>. Hak Cipta Dilindungi.</p>
+            <p class="text-xs sm:text-sm text-white/50">Dibuat dengan penuh warna & kreativitas</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Contact Modal (replaces alert/confirm) -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass rounded-3xl max-w-md w-full p-6 sm:p-8 relative border border-white/20 shadow-2xl transform transition-all">
+            <button onclick="closeContactModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-cyan-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mb-2">Mari Terhubung!</h3>
+            <p class="text-sm text-white/75 mb-5">
+                Terima kasih telah berkunjung! Kirim pesan singkat atau salin alamat email di bawah ini.
+            </p>
+
+            <!-- Copy Email Box -->
+            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/10 border border-white/15 mb-5">
+                <span id="emailText" class="text-sm font-medium text-cyan-200 truncate">halo@danisetiawan.id</span>
+                <button onclick="copyEmail()" id="copyBtn" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-500 to-cyan-500 text-xs font-semibold text-white hover:opacity-90 transition-opacity shrink-0">
+                    Salin
+                </button>
+            </div>
+
+            <button onclick="closeContactModal()" class="w-full py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition-colors">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Animations & Interactivity -->
+    <script>
+        // Set current year automatically
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Trigger smooth entrance animations on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('visible');
+                }, index * 100);
+            });
+        });
+
+        // Modal controls
+        const modal = document.getElementById('contactModal');
+        function openContactModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside the card
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeContactModal();
+            }
+        });
+
+        // Copy email using document.execCommand for broad compatibility
+        function copyEmail() {
+            const email = document.getElementById('emailText').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const copyBtn = document.getElementById('copyBtn');
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Tersalin!';
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
